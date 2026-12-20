@@ -3565,7 +3565,7 @@
       lipMoveCountThreshold: 3,     // Rapid mouth openings in window
       // FREE TEACHER DELIVERY: Paste your Google Apps Script Web App URL below
       // to receive every warning screenshot & final report in your Google Drive.
-      webhookUrl: 'https://script.google.com/macros/s/AKfycbzkL91DgpQEe03uo6RdXERrW07cSlmXIb13WhmcY-AyMSkznzaA7bewPPCNTD8WK5QQ/exec'
+      webhookUrl: 'https://script.google.com/macros/s/AKfycbxq5Y67Jao_-ABQ5HDnBxrLFHD_xjJnUraZG9AkzGGlI0TRGPJcmlcJoH8l_JVdil3S/exec'
     };
 
     let examActive = false;
@@ -3961,7 +3961,7 @@
           await fetch(PROCTOR_CONFIG.webhookUrl, {
             method: 'POST',
             mode: 'no-cors',
-            headers: { 'Content-Type': 'application/json' },
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify(item)
           });
           webhookQueue.shift();
@@ -3973,7 +3973,7 @@
         }
       }
       const ws = document.getElementById('res-webhook-status');
-      if (ws) ws.textContent = `Synced: ${lastWebhookSentCount} item(s) delivered to your Google Drive & Sheet.`;
+      if (ws) ws.textContent = `Sent ${lastWebhookSentCount} request(s) to Google Apps Script.`;
     }
 
     function sendToWebhook(payload) {
