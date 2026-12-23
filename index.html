@@ -884,16 +884,22 @@
       }
       document.getElementById('top-progress-bar').style.width = `${Math.round(((currentIndex + 1) / total) * 100)}%`;
 
-      const letters = ['A', 'B', 'C', 'D'];
+      const letters = new Array('A', 'B', 'C', 'D');
       const optBox = document.getElementById('q-options');
       optBox.innerHTML = '';
       q.options.forEach((opt, i) => {
-        const L = letters[i];
-        const selected = userAnswers[q.id] === L;
+        const displayLetter = letters.at(i);
+        const originalLetter = (q.optionMap && q.optionMap.at(i)) ? q.optionMap.at(i) : displayLetter;
+        const selected = userAnswers[q.id] === originalLetter;
+
         const btn = document.createElement('button');
         btn.className = `w-full text-left px-4 py-3.5 rounded-xl border text-sm sm:text-base transition-all flex items-start gap-3 ${selected ? 'bg-blue-50 border-blue-500 text-blue-950 font-semibold ring-2 ring-blue-200' : 'bg-white border-slate-200 hover:border-slate-400 hover:bg-slate-50'}`;
-        btn.innerHTML = `<span class="shrink-0 w-7 h-7 rounded-lg text-xs font-extrabold flex items-center justify-center ${selected ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700'}">${L}</span><span class="pt-0.5">${opt}</span>`;
-        btn.onclick = () => { userAnswers[q.id] = L; renderCurrentQuestion(); renderNavigator(); };
+        btn.innerHTML = `<span class="shrink-0 w-7 h-7 rounded-lg text-xs font-extrabold flex items-center justify-center ${selected ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700'}">${displayLetter}</span><span class="pt-0.5">${opt}</span>`;
+        btn.onclick = () => {
+          userAnswers[q.id] = originalLetter;
+          renderCurrentQuestion();
+          renderNavigator();
+        };
         optBox.appendChild(btn);
       });
 
@@ -901,6 +907,8 @@
       document.getElementById('btn-next').textContent = currentIndex === total - 1 ? 'Review Submit →' : 'Save & Next →';
       document.getElementById('btn-flag-label').textContent = flaggedIds.has(q.id) ? 'Flagged' : 'Flag';
     }
+   
+
 
     function renderNavigator() {
       const grid = document.getElementById('navigator-grid');
