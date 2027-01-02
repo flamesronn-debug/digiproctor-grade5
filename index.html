@@ -176,7 +176,7 @@
         </div>
 
         <div class="p-6 sm:p-8 flex-1">
-          <div id="q-text" class="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed mb-6"></div>
+          <div id="q-text" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed mb-6 whitespace-pre-line"></div>
           <div id="q-diagram" class="hidden mb-6 flex justify-center"></div>
           <div id="q-options" class="space-y-3"></div>
         </div>
@@ -899,7 +899,11 @@
         const selected = userAnswers[q.id] === L;
         const btn = document.createElement('button');
         btn.className = `w-full text-left px-4 py-3.5 rounded-xl border text-sm sm:text-base transition-all flex items-start gap-3 ${selected ? 'bg-blue-50 border-blue-500 text-blue-950 font-semibold ring-2 ring-blue-200' : 'bg-white border-slate-200 hover:border-slate-400 hover:bg-slate-50'}`;
-        btn.innerHTML = `<span class="shrink-0 w-7 h-7 rounded-lg text-xs font-extrabold flex items-center justify-center ${selected ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700'}">${L}</span><span class="pt-0.5">${opt}</span>`;
+        btn.innerHTML = `<span class="shrink-0 w-7 h-7 rounded-lg text-xs font-extrabold flex items-center justify-center ${selected ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700'}">${L}</span>`;
+        const optSpan = document.createElement('span');
+        optSpan.className = 'pt-0.5';
+        optSpan.textContent = opt;
+        btn.appendChild(optSpan);
         btn.onclick = () => { userAnswers[q.id] = L; renderCurrentQuestion(); renderNavigator(); };
         optBox.appendChild(btn);
       });
@@ -981,7 +985,7 @@
         reason,
         candidateName: name,
         candidateId: cid,
-        subject: examConfig ? examConfig.subjectName : '',
+        subject: examConfig ? examConfig.subjectKey : '',
         questionIds: activeQuestions.map(q => q.id),
         answers: userAnswers,
         totalWarnings: proctorIncidents.length,
